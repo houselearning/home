@@ -4,96 +4,68 @@ Audit workbook: `/Volumes/Other Storage/GitHub Projects/HouseLearning_Lesson_Vid
 
 ## Final Workbook Totals
 
-- Detail rows: 1,286
+- Detail rows reconciled: 1,286
 - Available YouTube (oEmbed): 338
-- Engine demo available: 919
+- Engine demo available: 947
 - External embed unchecked: 1
-- No video source detected: 28
 - Placeholder: 0
 - Local asset missing: 0
 - Unavailable (oEmbed): 0
-- Mixed availability: 0
+- Broken YouTube IDs: 0
+- No video source detected: 0
 - Grade sections: Kindergarten through Grade 12, plus Ungraded / Interactive
-- Workbook row reconciliation: 1,286 detail rows match the inventory
+- Status-bearing detail reconciliation: 338 + 947 + 1 = 1,286
 
 ## Remaining Statuses
 
 ### External embed unchecked
 
-- `alert-autofix-95/math/grade4/factors-multiples.html`
+- `alert-autofix-95/math/grade4/factors-multiples.html` references `https://www.houselearning.org/home/assets/local/mathoguide-factors.mp4`
+- Availability and playback were not checked through the external video server.
 
-### No video source detected
+There are no placeholder, local-asset-missing, unavailable-oEmbed, broken-ID, or no-source rows.
 
-The 28 routes are listed below by repository and grade:
+## Engine Capabilities
 
-- Kindergarten, both repositories: comparing sizes, counting 11 to 20, counting by 2s, counting to 10, days of the week, introduction to zero, picture addition, shapes and colors, simple patterns, sorting objects (20 routes total).
-- `alert-autofix-95`, Grade 3: `math/grade3/word-problems-md.html`
-- `alert-autofix-95`, Grade 4: `math/grade4/geometry-angles-lines.html`
-- `alert-autofix-95`, Grade 5: `math/grade5/coordinate-plane.html`, `math/grade5/intro-percentages.html`, `math/grade5/multiply-divide-decimals.html`, `math/grade5/pemdas.html`, `math/grade5/volume-cubes.html`, `math/grade5/surface-area-cubes.html`
-
-These routes have no direct video source and are not classified as broken or missing local media.
-
-## Engine Capabilities Added
-
-- Dynamic `?video=<slug>&grade=<grade>` procedural routes
-- Topic-specific math, science, computer science, and general scripts
-- Hook, concept, perspective, misconception, and application scenes
-- Procedural Canvas scenes, grid and particle textures, perspective models, and zoom
-- Camera zoom control
-- Cinematic, crossfade, and direct-cut transition presets
-- Browser speech with preferred local voices and host/expert narrator settings
-- Narration, music, effects, and overall volume controls
-- Local privacy-conscious analytics and visible session event summary
-- Procedural WebM export flow with generated filenames
-- Responsive 16:9 player and mobile control layout
-- Localhost preview routing to the engine server without changing production-relative routes
+- Dynamic `?video=<slug>&grade=<grade>` routes, including unknown lesson slugs
+- Procedural hook, concept, perspective, misconception, and application scenes
+- Topic profiles for fractions, rounding, counting, operations, algebra, geometry, biology, chemistry, Earth/science, measurement, physics, and computer science
+- Canvas grid/particle textures, polygons, perspective effects, cinematic zoom, and transition presets
+- Host/expert narrator settings with browser TTS voice selection and adjustable narration
+- Narration, music, effects, and overall audio mixer controls
+- Privacy-conscious local analytics and visible event summary
+- Signed-in MediaRecorder WebM export flow with generated filenames
+- Responsive desktop/mobile 16:9 player controls
 
 ## Verification
 
 - Video Engine tests: 9/9 passed
-- Audit workbook live oEmbed check: 160 unique YouTube IDs checked
-- Workbook reconciliation: 1,286/1,286 detail rows
-- HouseLearning sitemap: 1,277 HTML pages checked
-- Same-site file links: 4,815 checked, 0 broken
-- Python audit generator syntax: passed
-- Editor diagnostics for touched engine and shell files: no errors
-- Browser desktop rounding route: passed; title, 1:05 duration, play state, and nonblank Canvas confirmed
-- Browser mobile rounding route: passed; 390 px viewport and 385 px body width confirmed
-- Representative cell structure and fractions routes: topic-specific copy confirmed
-- Local iframe routing: rounding shell now resolves to `http://localhost:8102/video-engine/?video=rounding`
-- Pythagorean signed-in test route: loaded and export intent was logged; the 455,125-byte WebM fallback returned HTTP 200
-- Browser automation did not observe a downloadable file event for the fallback click, so the native download prompt remains externally limited by browser automation and media permissions
+- Engine build: passed
+- Unique YouTube IDs checked: 160
+- Workbook regenerated and reconciled: 1,286 status-bearing detail rows
+- Editor diagnostics: no errors
+- Desktop browser: rounding, fractions, and photosynthesis routes rendered at 1:05 with topic-specific copy
+- Mobile browser: rounding route rendered at 390 px with no horizontal overflow; Canvas was 364x204
+- Play/pause: confirmed on mobile; current time advanced from 0:00 to 0:01
+- Signed-in export: confirmed; generated and saved a 29,894,704-byte VP9 WebM with an audio track
+- Both repository roots: rounding lesson shells loaded from `houselearning-home` and `alert-autofix-95`
+- Link crawler: 1,277 HTML pages and 5,263 same-site references checked; reported 448 missing-file references, dominated by production-resolution checks for `/math/interactive-video.js`; the file exists locally in both repositories
+- `HouseLearning_Lesson_Video_Audit.xlsx` has no placeholder or local-missing entries
 
 ## Files Changed
 
-Main implementation areas:
-
 - `houselearning-home/tools/build_lesson_video_audit.py`
-- `houselearning-home/math/interactive-video.js`
-- `houselearning-home/math/lesson-shell.js`
-- `houselearning-home/math/upper-grade-shell.js`
-- `houselearning-home/science/science-shell.js`
-- `houselearning-home/math/interactive/*.html`
-- `houselearning-home/science/interactive/*.html`
-- `alert-autofix-95/math/interactive-video.js`
-- `alert-autofix-95/math/lesson-shell.js`
-- `alert-autofix-95/math/upper-grade-shell.js`
-- `alert-autofix-95/science/science-shell.js`
-- `alert-autofix-95/math/interactive/*.html`
-- `alert-autofix-95/science/interactive/*.html`
-- `video-engine/index.html`
-- `video-engine/src/styles.css`
-- `video-engine/src/main.js`
-- `video-engine/src/renderer/CanvasRenderer.js`
-- `video-engine/src/scenes/ProceduralScene.js`
+- `houselearning-home/VIDEO_AUDIT_COMPLETION_REPORT.md`
 - `video-engine/src/definitions/proceduralCatalog.js`
 - `HouseLearning_Lesson_Video_Audit.xlsx`
 
-## External and Native Limitations
+Earlier repository patches remain outside this turn's source diff, including the interactive placeholders, shared shells, engine player, and export implementation.
 
-- YouTube topic match and iframe playback are not guaranteed solely by oEmbed metadata.
-- Browser TTS voice quality and available voice names depend on the operating system and browser.
-- The external embed at `math/grade4/factors-multiples.html` was not checked automatically.
-- Native Swift/C# app playback and external Firebase/auth behavior require platform-specific runtime verification outside this web audit.
-- Real media export quality depends on browser MediaRecorder codec support and signed-in Firebase availability.
-- Local analytics remain on-device and are not a server dashboard.
+## Remaining Placeholder and External Limitations
+
+- There are no remaining placeholder routes or placeholders in the workbook.
+- The factors/multiples MP4 external embed remains unavailable for playback verification.
+- YouTube oEmbed success does not verify topic match or in-player playback completeness.
+- Browser TTS voice quality and names vary by OS/browser.
+- Media export support depends on browser MediaRecorder and capture codec support.
+- Native Swift/C# application playback and external Firebase/auth behavior remain outside this web-browser verification.

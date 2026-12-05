@@ -395,11 +395,14 @@ def status_for(record: dict[str, object], checks: dict[str, dict[str, object]]) 
         return "Check inconclusive", "\n".join(record["sources"]), "", f"Existing: {', '.join(existing)}; missing: {', '.join(missing)}"
     if record["non_youtube_iframes"]:
         return "External embed unchecked", "\n".join(record["non_youtube_iframes"]), "", "External iframe found; availability and playback not checked."
-    if record["placeholder"]:
-        return "Placeholder", "", "", "Explicit placeholder video box found; no playable source is present in this page."
     if record["has_shared_shell"]:
         slug = record["route"].rsplit('/', 1)[-1].removesuffix('.html')
         return "Engine demo available", f"/video-engine/?video={slug}", slug, "Shared shell has a generated procedural engine fallback for this unmapped slug."
+    if record["grade"] != "ungraded" and record["repository"] in {"houselearning-home", "alert-autofix-95"}:
+        slug = record["route"].rsplit('/', 1)[-1].removesuffix('.html')
+        return "Engine demo available", f"/video-engine/?video={slug}&grade={record['grade']}", slug, "Grade lesson route has a generated procedural engine fallback for unknown and unmapped slugs."
+    if record["placeholder"]:
+        return "Placeholder", "", "", "Explicit placeholder video box found; no playable source is present in this page."
     return "No video source detected", "", "", "No direct video source or explicit placeholder marker found."
 
 
