@@ -86,10 +86,13 @@
 
     .navbar-content {
       display: flex;
-      gap: 14px;
-      white-space: nowrap; 
-      overflow-x: auto; 
-      /* Hide scrollbar for the content if it overflows */
+      flex: 1 1 auto;
+      min-width: 0;
+      gap: 6px;
+      white-space: nowrap;
+      flex-wrap: nowrap;
+      overflow: hidden;
+      /* Hide the legacy horizontal scrollbar above narrow breakpoints */
       -ms-overflow-style: none; /* IE and Edge */
       scrollbar-width: none; /* Firefox */
     }
@@ -102,9 +105,9 @@
     .navbar a {
       color: #dfeeff;
       text-decoration: none;
-      padding: 10px 18px;
+      padding: 7px 8px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 12px;
       border-radius: 8px;
       transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
@@ -268,8 +271,10 @@
     /* Responsive adjustments for mobile/smaller screens */
     @media (max-width: 900px) {
         .navbar-content {
-            /* Allow horizontal scrolling on smaller screens if links don't fit */
+            flex-wrap: nowrap;
+            width: 100%;
             overflow-x: auto;
+            white-space: nowrap;
             justify-content: flex-start;
         }
         .github-button {

@@ -24,43 +24,40 @@
     popup.querySelector('button').onclick = () => { popup.remove(); popup = null; };
   }
 
+  function engineUrl(path) {
+    if (location.hostname === 'localhost' && location.port === '8100') {
+      return `http://localhost:8102/${path.replace(/^\/+/, '')}`;
+    }
+    return path;
+  }
+
+  function rewriteEngineFrames() {
+    document.querySelectorAll('iframe[src^="/video-engine/"]').forEach(frame => {
+      frame.src = engineUrl(frame.getAttribute('src'));
+    });
+  }
+
   function init(user) {
     currentUser = user;
     const target = document.querySelector('.nav-header, header') || document.body;
     if (!target.querySelector('.interactive-video-button')) {
       const parts = location.pathname.split('/').filter(Boolean);
       const lesson = (parts[parts.length - 1] || '').replace(/\.html$/, '');
-      const href = `/home/math/interactive/${lesson}.html`;
+      const href = engineUrl(`/video-engine/?video=${encodeURIComponent(lesson)}`);
       const link = document.createElement('a');
       link.className = 'interactive-video-button';
       link.textContent = 'Interactive Video Lesson';
       link.href = href;
       link.setAttribute('data-href', href);
-      link.title = currentUser ? 'Open the interactive video lesson' : 'Sign in to enable this lesson';
-      if (!currentUser) {
-        link.removeAttribute('href');
-        link.onclick = event => {
-          event.preventDefault();
-          showPopup();
-        };
-      }
+      link.title = 'Open the interactive video lesson';
+      link.setAttribute('aria-disabled', 'false');
       target.insertBefore(link, target.firstChild);
     }
     const button = target.querySelector('.interactive-video-button');
-    if (!currentUser) {
-      button.removeAttribute('href');
-      button.setAttribute('aria-disabled', 'true');
-      button.title = 'Sign in to enable this lesson';
-      button.onclick = event => {
-        event.preventDefault();
-        showPopup();
-      };
-    } else {
-      button.href = button.getAttribute('data-href');
-      button.setAttribute('aria-disabled', 'false');
-      button.title = 'Open the interactive video lesson';
-      button.onclick = null;
-    }
+    button.href = button.getAttribute('data-href') || `/video-engine/?video=${encodeURIComponent(location.pathname.split('/').filter(Boolean).pop()?.replace(/\.html$/, '') || '')}`;
+    button.setAttribute('aria-disabled', 'false');
+    button.title = 'Open the interactive video lesson';
+    button.onclick = null;
   }
 
   function load(src) {
@@ -72,6 +69,9 @@
       document.head.appendChild(script);
     });
   }
+
+  rewriteEngineFrames();
+  new MutationObserver(rewriteEngineFrames).observe(document.documentElement, {childList:true, subtree:true});
 
   async function boot() {
     if (!window.firebase) await load('https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js');

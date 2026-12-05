@@ -3,6 +3,7 @@
 <head><script src="../../offline-features.js"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="A Grade 4 lesson introducing U.S. customary and metric unit conversions through worked examples and practice.">
   <title>4th Grade Math: Conversion Lab</title>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
@@ -18,6 +19,7 @@
       --accent: #fab1a0;
     }
 
+    * { box-sizing: border-box; }
     body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-dark); display: flex; height: 100vh; overflow: hidden; }
     nav { width: 320px; background: white; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
     .nav-header { padding: 25px; background: var(--lab-blue); color: white; }
@@ -49,6 +51,16 @@
     .progress-bar-container { height: 12px; background: #eee; border-radius: 6px; margin-bottom: 30px; width: 100%; overflow: hidden; }
     #pb-fill { height: 100%; background: linear-gradient(90deg, var(--lab-green), #55efc4); width: 0%; transition: 0.5s ease-out; }
     .unit-label { font-size: 24px; color: #636e72; }
+    #nav-list { flex: 1; min-height: 0; overflow-y: auto; }
+    @media (max-width: 900px) {
+      body { display: block; height: auto; min-height: 100vh; overflow: auto; }
+      nav { width: 100%; height: 240px; }
+      main { min-width: 0; padding: 18px 12px; }
+      .content-card { padding: 24px 18px; }
+      .math-box { padding: 20px; margin: 18px 0; font-size: 28px; }
+      .math-input { max-width: 100%; font-size: 30px; }
+      .strategy-table { display: block; overflow-x: auto; }
+    }
   </style>
 </head>
 <body>
@@ -62,7 +74,7 @@
       <div id="nav-0" class="nav-item active" onclick="showPage(0)">1. 🎬 Lab Intro: Bigger to Smaller</div>
       <div id="nav-1" class="nav-item locked" onclick="showPage(1)">2. 📜 The Conversion Cheat Sheet</div>
       <div id="nav-2" class="nav-item locked" onclick="showPage(2)">3. 📏 Level 1: Length (Customary)</div>
-      <div id="nav-3" class="nav-item locked" onclick="showPage(3)">4. ⚖️ Level 2: Weight & Mass</div>
+      <div id="nav-3" class="nav-item locked" onclick="showPage(3)">4. ⚖️ Level 2: Customary and Metric Units</div>
       <div id="nav-4" class="nav-item locked" onclick="showPage(4)">5. 🥛 Level 3: Capacity (Liquids)</div>
       <div id="nav-5" class="nav-item locked" onclick="showPage(5)">6. ⏱️ Level 4: Time Travel</div>
       <div id="nav-6" class="nav-item locked" onclick="showPage(6)">7. 🏆 Chief Measurement Officer</div>
@@ -83,16 +95,17 @@
 
     <div id="p1" class="content-card">
       <h1>The Lab Manual</h1>
-      <p>Use these rules to convert your measurements. When going from Big to Small, we <strong>Multiply!</strong></p>
+      <p>These examples use U.S. customary units and metric mass units. Convert within one system: when changing to a smaller unit, multiply by the conversion factor.</p>
+      <p><strong>Note:</strong> Mass and weight are different physical quantities. This table does not convert between them.</p>
       <table class="strategy-table">
           <thead>
             <tr><th>Measurement</th><th>Rule</th></tr>
           </thead>
           <tbody>
             <tr><td><strong>Length</strong></td><td>1 Foot = 12 Inches | 1 Yard = 3 Feet</td></tr>
-            <tr><td><strong>Weight</strong></td><td>1 Pound = 16 Ounces | 1 Ton = 2,000 Pounds</td></tr>
-            <tr><td><strong>Metric</strong></td><td>1 Kilometer = 1,000 Meters | 1 Kilogram = 1,000 Grams</td></tr>
-            <tr><td><strong>Capacity</strong></td><td>1 Gallon = 4 Quarts | 1 Quart = 2 Pints</td></tr>
+            <tr><td><strong>U.S. customary weight</strong></td><td>1 Pound = 16 Ounces | 1 U.S. short ton = 2,000 Pounds</td></tr>
+            <tr><td><strong>Metric length and mass</strong></td><td>1 Kilometer = 1,000 Meters | 1 Kilogram = 1,000 Grams</td></tr>
+            <tr><td><strong>U.S. customary capacity</strong></td><td>1 U.S. liquid gallon = 4 Quarts | 1 Quart = 2 Pints</td></tr>
             <tr><td><strong>Time</strong></td><td>1 Hour = 60 Minutes | 1 Minute = 60 Seconds</td></tr>
           </tbody>
       </table>
@@ -192,7 +205,7 @@
 
     const conversionData = {
         2: [ {f: "Feet", t: "Inches", m: 12}, {f: "Yards", t: "Feet", m: 3} ],
-        3: [ {f: "Pounds", t: "Ounces", m: 16}, {f: "kg", t: "grams", m: 1000} ],
+        3: [ {f: "Pounds", t: "Ounces", m: 16}, {f: "Kilograms", t: "Grams", m: 1000} ],
         4: [ {f: "Gallons", t: "Quarts", m: 4}, {f: "Quarts", t: "Pints", m: 2} ],
         5: [ {f: "Hours", t: "Minutes", m: 60}, {f: "Minutes", t: "Seconds", m: 60} ]
     };
@@ -241,7 +254,6 @@
         if (e.key === 'Enter' && currentStep >= 2 && currentStep <= 5) checkPractice();
     });
   </script>
-<script src="../lesson-auth-popup.js"></script>
 <script src="../lesson-auth-popup.js"></script>
 </body>
 </html>
