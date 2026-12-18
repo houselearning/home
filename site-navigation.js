@@ -55,8 +55,7 @@
     return document.querySelector('#site-nav')
       || document.querySelector('.navbar-content')
       || document.querySelector('.course-nav')
-      || document.querySelector('header nav')
-      || document.querySelector('nav.navbar');
+      || document.querySelector('nav.navbar[aria-label="Primary"]');
   }
 
   function addMainLinks(host) {

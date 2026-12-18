@@ -40,43 +40,17 @@
       flex-direction: column;
       min-height: 100vh;
     }
-    header {
-      background: var(--site-ink);
-      color: #fff;
-      padding: 16px 24px;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    }
-    header h1 {
+    .page-title {
       margin: 0;
-      font-size: 24px;
-    }
-    .navbar {
-      background-color: var(--site-ink);
-      padding: 12px 20px;
-      display: flex;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-    .navbar a {
-      color: #dbe9e7;
-      text-decoration: none;
-      padding: 10px 18px;
-      font-weight: 600;
-      font-size: 14px;
-      border-radius: 6px;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-    .navbar a:hover {
-      background-color: var(--site-yellow);
+      margin-bottom: 18px;
+      font-size: clamp(1.65rem, 4vw, 2.5rem);
+      line-height: 1.15;
       color: var(--site-ink);
     }
     
     /* ADDED STYLES FOR SEARCH BAR AND CONTAINER PADDING */
     .main-content {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 20px auto;
       padding: 0 20px; /* Add horizontal padding for smaller screens */
       width: 100%;
@@ -112,7 +86,10 @@
       padding: 15px;
       border-radius: 10px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      width: 280px;
+      flex: 1 1 240px;
+      width: 100%;
+      max-width: 280px;
+      min-width: 0;
       text-align: center;
       text-decoration: none;
       transition: transform 0.3s ease;
@@ -152,8 +129,10 @@
 
     .overlay-container {
       position: relative;
-      display: inline-block;
+      display: block;
+      width: 100%;
     }
+    #memberGames { width: 100%; }
 
     .member-games-overlay {
       position: absolute;
@@ -221,6 +200,34 @@
     .alert-banner strong {
       color: #856404;
     }
+    @media (max-width: 600px) {
+      .main-content {
+        margin: 14px auto;
+        padding: 0 14px;
+      }
+      .container {
+        gap: 14px;
+      }
+      .game-card {
+        flex-basis: 100%;
+        max-width: none;
+      }
+      .hl-footer-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+      .hl-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 20px;
+        max-width: 100%;
+      }
+      .hl-footer-links a {
+        margin: 0;
+      }
+    }
   </style>
   <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
@@ -228,18 +235,8 @@
   <script src="https://houselearning.org/home/main.js?v=sitewide-consent-v1"></script>
 </head>
 <body>
-<header><h1 data-site-i18n="games.heading">HouseLearning Learning Games</h1></header>
-<nav class="navbar" aria-label="Primary">
-  <a href="/home/" data-site-i18n="nav.home">Home</a>
-  <a href="/home/math-page.html" data-site-i18n="nav.math">Math Lessons</a>
-  <a href="/home/science-page.html" data-site-i18n="nav.science">Science Lessons</a>
-  <a href="/home/computer-science-page.html" data-site-i18n="nav.computing">Coding Lessons</a>
-  <a href="/home/games.html" aria-current="page" data-site-i18n="nav.games">Learning Games</a>
-  <a href="/home/blog.html" data-site-i18n="nav.blog">Blog</a>
-  <a href="/home/about.html" data-site-i18n="nav.aboutHouseLearning">About HouseLearning</a>
-</nav>
-
-<div class="main-content">
+<main class="main-content">
+    <h1 class="page-title" data-site-i18n="games.heading">HouseLearning Learning Games</h1>
     <input type="text" id="gameSearch" class="search-bar" onkeyup="filterGames()" placeholder="Search for a game by title..." data-site-i18n-placeholder="games.searchPlaceholder">
     
     <div class="container" id="allGamesContainer">
@@ -424,7 +421,7 @@
             <a href="https://houselearning.org/auth">Sign In Now</a>
         </div>
     </div>
-</div>
+</main>
 <script>
     // ADDED JAVASCRIPT FOR SEARCH FUNCTIONALITY
     function filterGames() {

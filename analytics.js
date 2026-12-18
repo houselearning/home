@@ -7,9 +7,13 @@
     var bootstrapScript = document.currentScript;
 
     function loadSiteRuntime() {
-        if (!bootstrapScript || document.querySelector('script[data-houselearning-runtime="true"]')) return;
+        if (document.querySelector('script[data-houselearning-runtime="true"]') ||
+            (window.HouseLearningSiteRuntime && window.HouseLearningSiteRuntime.ready)) return;
         var script = document.createElement('script');
-        script.src = new URL('site-runtime.js', bootstrapScript.src).href;
+        var baseUrl = bootstrapScript && bootstrapScript.src
+            ? bootstrapScript.src
+            : document.baseURI;
+        script.src = new URL('site-runtime.js', baseUrl).href;
         script.defer = true;
         script.setAttribute('data-houselearning-runtime', 'true');
         (document.head || document.documentElement).appendChild(script);

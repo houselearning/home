@@ -24,8 +24,9 @@ button.ghost{background:#e0f2fe;color:var(--accent2);border:1px solid #7dd3fc}
 button.warn{background:#f97316}
 input[type=text], select{padding:8px;border-radius:8px;border:1px solid #7dd3fc;font-size:1rem}
 .grid{display:grid;gap:10px}
-.grid.cols-4{grid-template-columns:repeat(4,1fr)}
+.grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tile{background:#fff;padding:12px;border-radius:8px;text-align:center;border:1px solid #7dd3fc;cursor:pointer;font-weight:700}
+.tile input{width:100%;min-width:0}
 .status{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .pill{background:#dcfce7;color:var(--ok);padding:6px 10px;border-radius:999px;font-weight:800}
 .muted{color:var(--muted)}
@@ -33,7 +34,25 @@ footer{text-align:center;padding:12px;margin-top:8px;color:#525252}
 .answer{font-weight:800;margin-top:8px}
 .ok{color:var(--ok)}
 .bad{color:var(--bad)}
-canvas{background:#fff;border:1px solid #7dd3fc;border-radius:8px;display:block;margin-top:10px;}
+canvas{background:#fff;border:1px solid #7dd3fc;border-radius:8px;display:block;margin-top:10px;width:100%;height:auto;}
+
+@media (max-width:800px){
+  main{margin:12px auto;padding:10px}
+  .grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media (max-width:520px){
+  header{padding:18px 10px}
+  main{margin:8px auto;padding:8px}
+  section{padding:12px;margin:10px 0}
+  p{font-size:1rem}
+  .grid.cols-4{grid-template-columns:1fr}
+  .controls{align-items:stretch}
+  .controls button{min-height:44px}
+  .controls input[type=text]{min-width:0;flex:1}
+  #quizImages{gap:10px!important;font-size:clamp(2rem,14vw,4rem)!important}
+}
+
 </style>
 </head>
 <body>
@@ -45,7 +64,7 @@ canvas{background:#fff;border:1px solid #7dd3fc;border-radius:8px;display:block;
 <main>
 <section aria-labelledby="introTitle">
 <h2 id="introTitle">Comparing Things! 📏</h2>
-<p>Everything around us has a size! We can look at two things and decide if one is **bigger** or **smaller**. Or, we can see if one is **taller** or **shorter**. Let's learn to use these words to compare. 🔍</p>
+<p>Everything around us has a size! We can look at two things and decide if one is <strong>bigger</strong> or <strong>smaller</strong>. Or, we can see if one is <strong>taller</strong> or <strong>shorter</strong>. Let's learn to use these words to compare. 🔍</p>
 <div class="status" style="margin-top:8px">
   <div class="pill" id="score">Score: 0</div>
   <div class="muted" id="streak">Streak: 0</div>
@@ -59,7 +78,7 @@ canvas{background:#fff;border:1px solid #7dd3fc;border-radius:8px;display:block;
   <canvas id="tutorialCanvas" width="800" height="400"></canvas>
 </div>
 <div class="controls">
-  <button id="playTutorial" class="secondary">▶️ Play Video</button>
+  <button id="playTutorial" class="secondary"><i class="fa-solid fa-play" style="color: rgb(255, 255, 255);"></i> Play Video</button>
 </div>
 <div class="settings">
   <label>Speed: <input type="number" id="videoSpeed" value="1" min="0.5" max="2" step="0.1"></label>
