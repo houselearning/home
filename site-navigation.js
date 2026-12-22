@@ -52,11 +52,7 @@
   }
 
   function findNavigationHost() {
-    return document.querySelector('#site-nav')
-      || document.querySelector('.navbar-content')
-      || document.querySelector('.course-nav')
-      || document.querySelector('header nav')
-      || document.querySelector('nav.navbar');
+    return document.querySelector('.hl-global-header nav');
   }
 
   function addMainLinks(host) {
@@ -256,7 +252,26 @@
   async function initialize() {
     if (!document.body) return;
     addStylesheet();
+
     installHeader();
+
+    let footer = document.querySelector('body > footer');
+    if (!footer && document.body.classList.contains('hl-lesson-shell')) {
+      footer = document.createElement('footer');
+      footer.innerHTML = '<a href="/home/">Home</a><a href="/home/about.html">About</a><a href="/home/privacy.html">Privacy</a>';
+    }
+    if (footer) {
+      footer.id = 'hl-site-footer';
+      footer.className = 'hl-site-footer';
+      document.body.append(footer);
+    } else if (!document.querySelector('#hl-site-footer')) {
+      const footer = document.createElement('footer');
+      footer.id = 'hl-site-footer';
+      footer.className = 'hl-site-footer';
+      footer.innerHTML = '<a href="/home/">Home</a><a href="/home/about.html">About</a><a href="/home/privacy.html">Privacy</a>';
+      document.body.append(footer);
+    }
+
     const search = document.querySelector('.hl-sitemap-search');
     const status = search && search.querySelector('.hl-search-status');
     if (status) status.textContent = 'Loading sitemap search…';

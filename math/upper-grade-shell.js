@@ -64,6 +64,12 @@
   link.rel = 'stylesheet';
   link.href = new URL('upper-grade-shell.css', shellScript.src).href;
   document.head.appendChild(link);
+
+  const lessonNavigationScript = document.createElement('script');
+  lessonNavigationScript.src = new URL('../site-navigation.js?v=shared-header-v1', shellScript.src).href;
+  lessonNavigationScript.dataset.houselearningLessonNavigation = 'true';
+  document.head.append(lessonNavigationScript);
+
   document.body.innerHTML = '<nav><div class="nav-header"><strong style="font-size:18px;">📍 Grade ' + grade + ' Math Lab</strong><small id="upper-percent">Syncing Progress...</small><div class="progress-track" aria-label="Lesson progress"><div id="upper-progress-fill" class="progress-fill"></div></div><a class="lesson-catalog-link" href="/home/math-page.html">All Math Lessons</a></div><div class="nav-container" id="upper-nav"></div></nav><main><div id="upper-content" class="content-card"></div></main>';
   import(new URL('../learning-engine-ui.mjs?v=lesson-shell-layout-v1', shellScript.src).href)
     .catch(error => console.error('Math engine could not load:', error));
@@ -99,6 +105,13 @@
   window.upperPractice = setKey => { const response = document.getElementById(`upper-practice-${setKey}`).value.trim(); const feedback = document.getElementById(`upper-practice-feedback-${setKey}`); if (!response) { feedback.textContent = 'Add a short reflection before continuing.'; return; } feedback.textContent = 'Reflection recorded. No correctness score is assigned.'; setTimeout(() => save(currentStep, currentStep + 1), 500); };
   window.upperChoice = (value, answer) => { const feedback = document.getElementById('upper-feedback'); if (value === answer) { feedback.innerHTML = '<span style="color:var(--success);">Correct! Reasoning aligned.</span>'; setTimeout(() => save(currentStep, currentStep + 1), 600); } else feedback.innerHTML = '<span style="color:var(--error);">Incorrect. Recheck the definition and conditions.</span>'; };
   window.upperFinal = () => { const feedback = document.getElementById('upper-feedback'); if (document.getElementById('upper-self-check').checked) { feedback.textContent = 'Self-check complete.'; setTimeout(() => save(currentStep, currentStep + 1), 500); } else feedback.textContent = 'Review your responses and check the box to finish.'; };
+
+  if (!window.HouseLearningSiteNavigation && !document.querySelector('script[data-houselearning-lesson-navigation]')) {
+    const lessonNavigationScript = document.createElement('script');
+    lessonNavigationScript.src = new URL('../site-navigation.js?v=shared-header-v1', shellScript.src).href;
+    lessonNavigationScript.dataset.houselearningLessonNavigation = 'true';
+    document.head.append(lessonNavigationScript);
+  }
 
   initSidebar();
   show(0, true);
