@@ -246,8 +246,8 @@
         // Get Firebase config from the environment
         const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
 
-        // Initialize Firebase
-        try {
+        // Initialize Firebase only on HouseLearning.org.
+        if (/(^|\.)houselearning\.org$/i.test(window.location.hostname)) try {
             app = initializeApp(firebaseConfig);
             db = getFirestore(app);
             auth = getAuth(app);

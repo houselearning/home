@@ -1,4 +1,5 @@
 (function () {
+  const allowedDomain = /(^|\.)houselearning\.org$/i.test(window.location.hostname);
   const firebaseConfig = {
     apiKey: 'AIzaSyDoXSwni65CuY1_32ZE8B1nwfQO_3VNpTw',
     authDomain: 'contract-center-llc-10.firebaseapp.com',
@@ -74,6 +75,7 @@
   }
 
   async function boot() {
+    if (!allowedDomain) return init(null);
     if (!window.firebase) await load('https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js');
     if (!window.firebase.auth) await load('https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js');
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);

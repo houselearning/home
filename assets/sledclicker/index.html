@@ -146,9 +146,10 @@
             appId: "1:323221512767:web:6421260f875997dbf64e8a",
         };
 
-        // Initialize Firebase and Auth
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
+        // Initialize Firebase only on HouseLearning.org.
+        const allowedFirebaseDomain = /(^|\.)houselearning\.org$/i.test(window.location.hostname);
+        const app = allowedFirebaseDomain ? initializeApp(firebaseConfig) : null;
+        const auth = app ? getAuth(app) : null;
         
         // --- Environment-specific Authentication Handling ---
         // Retrieve the custom token provided by the environment
@@ -172,7 +173,7 @@
         const signInBanner = document.getElementById('sign-in-banner');
         
         // Listen for Auth State Changes
-        onAuthStateChanged(auth, (user) => {
+        if (auth) onAuthStateChanged(auth, (user) => {
             if (user) {
                 // User is signed in 
                 window.isUserSignedIn = true;
@@ -192,6 +193,12 @@
                 // Removed the error-causing signInAnonymously call here
             }
         });
+        else {
+            window.isUserSignedIn = false;
+            authStatusElement.textContent = 'No (Progress is temporary)';
+            signInBanner.classList.remove('hidden');
+            window.loadGame();
+        }
         
         // Add beforeunload handler to the window (outside the module scope)
         window.onbeforeunload = function() {

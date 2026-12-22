@@ -9,6 +9,8 @@ const firebaseConfig = {
     appId: "1:323221512767:web:6421260f875997dbf64e8a",
 };
 
+if (!/(^|\.)houselearning\.org$/i.test(window.location.hostname)) return;
+
 if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
 }

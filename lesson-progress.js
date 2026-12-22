@@ -7,7 +7,7 @@
     messagingSenderId: '323221512767',
     appId: '1:323221512767:web:6421260f875997dbf64e8a'
   };
-  const local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|::1)$/.test(location.hostname);
+  const allowedDomain = /(^|\.)houselearning\.org$/i.test(location.hostname);
   let firebasePromise;
   let initialAuthStatePromise;
 
@@ -22,7 +22,7 @@
   }
 
   async function firebaseServices() {
-    if (local) return null;
+    if (!allowedDomain) return null;
     if (!firebasePromise) {
       firebasePromise = (async () => {
         if (!window.firebase) await loadScript('https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js');

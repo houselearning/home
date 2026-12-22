@@ -45,9 +45,13 @@ const practiceBank = {
   'volume-rectangular-prisms': [['Find V: 2 x 3 x 4.', 24], ['Find V: 5 x 2 x 6.', 60], ['V=48, l=4, w=3. Find h.', 4], ['Find V of a cube with side 3.', 27], ['Find V: 7 x 2 x 5.', 70], ['V=90, l=5, w=3. Find h.', 6], ['Find V: 4 x 4 x 2.', 32], ['Find V of a cube with side 4.', 64], ['V=120, l=6, w=4. Find h.', 5], ['Find V: 8 x 2 x 3.', 48]]
 };
 const firebaseConfig = { apiKey: 'AIzaSyDoXSwni65CuY1_32ZE8B1nwfQO_3VNpTw', authDomain: 'contract-center-llc-10.firebaseapp.com', projectId: 'contract-center-llc-10', storageBucket: 'contract-center-llc-10.firebasestorage.app', messagingSenderId: '323221512767', appId: '1:323221512767:web:6421260f875997dbf64e8a' };
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
+const allowedFirebaseDomain = /(^|\.)houselearning\.org$/i.test(window.location.hostname);
+let auth = null, db = null;
+if (allowedFirebaseDomain && window.firebase) {
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  auth = firebase.auth();
+  db = firebase.firestore();
+}
 let currentUser = null, stepsCompleted = {}, currentStep = 0;
 let videoWatched = false;
 let videoPlayer = null;
@@ -77,7 +81,8 @@ const lessonData = [
   { title: '11. 🏆 Graduation', section: 'Level 3: Execution', html: `<div style="text-align:center;padding-top:40px;"><h1 style="font-size:80px;margin-bottom:0;">🏆</h1><h1>${lesson.title} Verified!</h1><p style="font-size:18px;max-width:560px;margin:0 auto 30px auto;">You completed the guided models, reasoning checks, applied practice, and Common Core mastery diagnostics for this lesson.</p><button id="mastery-btn" class="btn" style="background:#27ae60;box-shadow:none;" onclick="this.innerText='Logs Saved!';this.disabled=true;">Session Complete</button></div>` }
 ];
 
-auth.onAuthStateChanged(user => { if (user) { currentUser = user; syncProgress(); } else { document.getElementById('percent-display').textContent = 'Sign in to sync progress'; initSidebar(); showPage(0, true); } });
+if (auth) auth.onAuthStateChanged(user => { if (user) { currentUser = user; syncProgress(); } else { document.getElementById('percent-display').textContent = 'Sign in to sync progress'; initSidebar(); showPage(0, true); } });
+else { document.getElementById('percent-display').textContent = 'Sign in to sync progress'; initSidebar(); showPage(0, true); }
 async function syncProgress() { const ref = db.collection('UserLessonProgress').doc(currentUser.uid).collection('lessons').doc(lessonID); const doc = await ref.get(); stepsCompleted = doc.exists ? doc.data().steps : {}; initSidebar(); updateSidebar(); showPage(0, true); }
 async function saveStepProgress(stepIdx, nextIdx) { stepsCompleted[`step_${stepIdx}`] = true; if (currentUser) { const ref = db.collection('UserLessonProgress').doc(currentUser.uid).collection('lessons').doc(lessonID); await ref.set({ steps: stepsCompleted, lastUpdated: new Date() }, { merge: true }); } updateSidebar(); if (stepIdx !== nextIdx && nextIdx < lessonData.length) showPage(nextIdx); }
 function initSidebar() { const nav = document.getElementById('nav-list'); let section = '', html = ''; lessonData.forEach((item, index) => { if (item.section !== section) { section = item.section; html += `<div class="nav-section-title">${section}</div>`; } html += `<div id="nav-item-${index}" class="nav-item" onclick="showPage(${index})">${item.title}</div>`; }); nav.innerHTML = html; }

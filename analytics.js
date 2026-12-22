@@ -2,8 +2,7 @@
     'use strict';
 
     var measurementIds = ['G-8YSM87GDVW', 'G-P42LD5XN48'];
-    var localPreview = window.location.protocol === 'file:' ||
-        /^(localhost|127\.0\.0\.1|::1)$/.test(window.location.hostname);
+    var allowedDomain = /(^|\.)houselearning\.org$/i.test(window.location.hostname);
     var bootstrapScript = document.currentScript;
 
     function loadSiteRuntime() {
@@ -16,7 +15,7 @@
     }
 
     loadSiteRuntime();
-    if (localPreview) return;
+    if (!allowedDomain) return;
 
     var state = window.HouseLearningAnalytics || {};
     if (state.version === 'sitewide-consent-v2') return;

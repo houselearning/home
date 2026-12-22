@@ -12,8 +12,8 @@ const firebaseConfig = {
   appId: "1:323221512767:web:6421260f875997dbf64e8a",
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const allowedFirebaseDomain = /(^|\.)houselearning\.org$/i.test(window.location.hostname);
+const auth = allowedFirebaseDomain ? getAuth(initializeApp(firebaseConfig)) : null;
 
 document.addEventListener("DOMContentLoaded", () => {
   // === Create sticky search bar container ===
@@ -79,6 +79,12 @@ document.addEventListener("DOMContentLoaded", () => {
   searchInput.addEventListener("input", handleSearch);
 
   // === Firebase Auth listener ===
+  if (!auth) {
+    searchInput.disabled = false;
+    searchInput.placeholder = "Search cards...";
+    return;
+  }
+
   onAuthStateChanged(auth, user => {
     if (user) {
       // ✅ User is signed in

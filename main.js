@@ -13,13 +13,16 @@ const firebaseConfig = {
 // Initialize Firebase App
 let auth;
 let db = null;
-try {
-    const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
-    auth = app.auth();
-    window.HouseLearningAuth = auth;
-    db = app.firestore();
-} catch (error) {
-    console.error("Firebase initialization failed:", error);
+const allowedFirebaseDomain = /(^|\.)houselearning\.org$/i.test(window.location.hostname);
+if (allowedFirebaseDomain) {
+    try {
+        const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+        auth = app.auth();
+        window.HouseLearningAuth = auth;
+        db = app.firestore();
+    } catch (error) {
+        console.error("Firebase initialization failed:", error);
+    }
 }
 
 // Global Variables
@@ -320,6 +323,11 @@ function checkReminder(notifications) {
 document.addEventListener('DOMContentLoaded', () => {
     injectStyles();
     signUpButton = createAuthUI();
+
+    if (!auth) {
+        signUpButton.style.display = 'block';
+        return;
+    }
 
     auth.onAuthStateChanged(user => {
         if (user) {

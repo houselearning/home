@@ -1,4 +1,5 @@
 (function () {
+  const allowedDomain = /(^|\.)houselearning\.org$/i.test(window.location.hostname);
   const authUrl = 'https://houselearning.org/auth/';
   const firebaseConfig = { apiKey: 'AIzaSyDoXSwni65CuY1_32ZE8B1nwfQO_3VNpTw', authDomain: 'contract-center-llc-10.firebaseapp.com', projectId: 'contract-center-llc-10', storageBucket: 'contract-center-llc-10.firebasestorage.app', messagingSenderId: '323221512767', appId: '1:323221512767:web:6421260f875997dbf64e8a' };
   let popup;
@@ -169,6 +170,7 @@
   }
 
   function loadSiteScripts() {
+    if (!allowedDomain) return;
     [
       ['script', 'https://www.houselearning.org/feedback.js'],
       ['script', 'https://www.houselearning.org/home/also.js', 'module'],
@@ -183,6 +185,7 @@
   }
 
   function watchAuth() {
+    if (!allowedDomain) return;
     if (!window.firebase || !firebase.auth) {
       window.setTimeout(watchAuth, 100);
       return;

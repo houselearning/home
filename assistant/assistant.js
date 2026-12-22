@@ -226,6 +226,7 @@
 
   function getFirestoreForReports() {
     try {
+      if (!/(^|\.)houselearning\.org$/i.test(window.location.hostname)) return null;
       const user = getCurrentFirebaseUser();
       if (!window.firebase || typeof window.firebase.firestore !== 'function') return null;
       if (!firebase.apps || !firebase.apps.length) {

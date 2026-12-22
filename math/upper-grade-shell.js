@@ -105,6 +105,10 @@
   show(0, true);
   function loadScript(src) { return new Promise((resolve, reject) => { const script = document.createElement('script'); script.src = src; script.onload = resolve; script.onerror = reject; document.head.appendChild(script); }); }
   async function bootFirebase() {
+    if (!/(^|\.)houselearning\.org$/i.test(window.location.hostname)) {
+      document.getElementById('upper-percent').textContent = 'Progress sync unavailable';
+      return;
+    }
     if (!window.firebase) await loadScript('https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js');
     if (!window.firebase.auth) await loadScript('https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js');
     if (!window.firebase.firestore) await loadScript('https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js');

@@ -46,23 +46,19 @@ const state = {
 /* ==============================
    🔥 FIREBASE INIT (SMART)
    ============================== */
-let app;
-
-if (getApps().length > 0) {
-  app = getApp();
-  console.log("[ALSO] Using existing Firebase app");
-} else {
-  app = initializeApp(fallbackFirebaseConfig);
-  console.log("[ALSO] Initialized Firebase internally");
+const allowedFirebaseDomain = /(^|\.)houselearning\.org$/i.test(window.location.hostname);
+let auth = null;
+let db = null;
+if (allowedFirebaseDomain) {
+  const app = getApps().length > 0 ? getApp() : initializeApp(fallbackFirebaseConfig);
+  auth = getAuth(app);
+  db = getDatabase(app);
 }
-
-const auth = getAuth(app);
-const db = getDatabase(app);
 
 /* ==============================
    🔐 AUTH STATE TRACKING
    ============================== */
-onAuthStateChanged(auth, (user) => {
+if (auth) onAuthStateChanged(auth, (user) => {
   if (user) {
     state.loggedIn = true;
     state.uuid = user.uid;
@@ -78,6 +74,7 @@ onAuthStateChanged(auth, (user) => {
    🧾 FIREBASE LOGGER
    ============================== */
 function logToFirebase(payload) {
+  if (!db) return;
   try {
     push(ref(db, "WarnedTickedDevTools"), {
       ...payload,
@@ -277,6 +274,7 @@ function removeTranslationTab() {
    🌐 SINGLE LOG PER PAGE FOREVER
    ============================== */
 function logPageOnce() {
+  if (!db) return;
   try {
     const pageURL = window.location.href;
     // create a key-safe ID for this page
