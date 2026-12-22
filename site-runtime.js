@@ -24,6 +24,6 @@
     (document.head || document.documentElement).append(script);
   }
 
-  loadScript('site-navigation.js', 'navigation');
+  loadScript('site-navigation.js?v=header-fit-2', 'navigation');
   if (!localPreview && !gamesPage && !hasExistingAssistant) loadScript('assistant/assistant-loader.js', 'safeai');
 })();

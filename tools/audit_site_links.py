@@ -16,6 +16,7 @@ HOST_ROOTS = {
     'gists.houselearning.org': PROJECTS / 'gists',
 }
 PREFIX_ROOTS = (
+    ('/video-engine', PROJECTS / 'video-engine'),
     ('/home', PROJECTS / 'houselearning-home'),
     ('/auth', PROJECTS / 'auth'),
     ('/safe-library', PROJECTS / 'safe-library'),

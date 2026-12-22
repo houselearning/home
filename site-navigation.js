@@ -5,7 +5,7 @@
   const scriptUrl = document.currentScript && document.currentScript.src
     ? document.currentScript.src
     : `${window.location.origin}/home/site-navigation.js`;
-  const stylesheetUrl = new URL('site-navigation.css', scriptUrl).href;
+  const stylesheetUrl = new URL('site-navigation.css?v=header-fit-2', scriptUrl).href;
   const searchScriptUrl = new URL('site-navigation-search.js', scriptUrl).href;
   const sitemapUrl = new URL('meta/sitemap.xml', scriptUrl).href;
   const cacheKey = 'houselearning:sitemap-search:v1';
@@ -37,6 +37,12 @@
     return anchor;
   }
 
+  function normalizeNavigationPath(pathname) {
+    let path = pathname.replace(/\/index\.html?$/i, '/').replace(/\/+$/, '') || '/';
+    path = path.replace(/^\/home(?=\/|$)/i, '') || '/';
+    return path;
+  }
+
   function addSkipLink() {
     if (document.querySelector('.hl-skip-link')) return;
     const target = document.querySelector('main') || document.body;
@@ -63,11 +69,16 @@
     }
 
     const present = new Set(Array.from(host.querySelectorAll('a')).map(anchor => {
-      try { return new URL(anchor.href, window.location.href).pathname; }
+      try { return normalizeNavigationPath(new URL(anchor.href, window.location.href).pathname); }
       catch (_error) { return ''; }
     }));
+    const presentLabels = new Set(Array.from(host.querySelectorAll('a')).map(anchor => anchor.textContent.trim().toLocaleLowerCase()));
     for (const [label, href] of mainLinks) {
-      if (!present.has(href)) links.append(makeAnchor(label, href, 'hl-global-nav-link'));
+      const path = normalizeNavigationPath(new URL(href, window.location.href).pathname);
+      if (!present.has(path) && !presentLabels.has(label.toLocaleLowerCase())) links.append(makeAnchor(label, href, 'hl-global-nav-link'));
+    }
+    for (const anchor of Array.from(host.children).filter(child => child.tagName === 'A')) {
+      links.append(anchor);
     }
   }
 

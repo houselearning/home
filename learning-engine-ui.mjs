@@ -23,7 +23,7 @@ function mountLearningEngine() {
   if (!document.body || document.getElementById('hl-learning-engine')) return;
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('./learning-engine-ui.css', import.meta.url).href;
+  stylesheet.href = new URL('./learning-engine-ui.css?v=lesson-shell-layout-v1', import.meta.url).href;
   document.head.appendChild(stylesheet);
 
   const panel = createElement('aside', 'hl-engine-panel');
